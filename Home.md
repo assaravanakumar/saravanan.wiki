@@ -111,6 +111,220 @@ public class readXcel {
 2) PCK 2 - seleniumIde
 CommonMethods.java
 
+package seleniumIde;
+
+import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.Wait;
+
+import com.google.common.base.Function;
+public class CommonMethods {
+	static WebDriver driver;
+	public static void closeJscriptPopup(WebDriver driver, Alert alert){
+		alert = driver.switchTo().alert();
+		alert.accept();
+	}
+
+	public static void navigateWebpage(WebDriver driver, String url){
+		driver.get(url);
+	}
+	public static void clickButton(WebDriver driver, String identifyBy, String locator){
+		if (identifyBy.equalsIgnoreCase("xpath")){
+			driver.findElement(By.xpath(locator)).click();
+		}else if (identifyBy.equalsIgnoreCase("id")){
+			driver.findElement(By.id(locator)).click();
+			
+		}else if (identifyBy.equalsIgnoreCase("name")){
+			driver.findElement(By.name(locator)).click();
+		}else if (identifyBy.equalsIgnoreCase("cssSelector")){
+			driver.findElement(By.cssSelector(locator)).click();
+			}
+	}
+
+	public static void webdriverWait(String webClsName){
+		// Waiting 30 seconds for an element to be present on the page, checking
+	    // for its presence once every 5 seconds.
+		final String webClssName = webClsName;
+	    Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
+	        .withTimeout(30,TimeUnit.MILLISECONDS)
+	        .pollingEvery(5,TimeUnit.MILLISECONDS)
+	        .ignoring(NoSuchElementException.class);
+
+	    WebElement foo = wait.until(new Function<WebDriver, WebElement>() {
+	      public WebElement apply(WebDriver driver) {
+	        //return driver.findElement(By.className("select2-result-label"));
+	    	  return driver.findElement(By.className(webClssName));
+	      }
+	    });
+	}
+	
+	
+	
+	public static boolean VerifyTitle(WebDriver driver, String identifyBy)
+	{
+		boolean b=true;
+		if(identifyBy.equalsIgnoreCase(driver.getTitle())){
+			System.out.println("Page title: "+driver.getTitle());
+		}
+			else{
+			System.out.println("Page not matched");
+			b=false;
+			}
+		return b;
+	}
+
+	public boolean report(int stepno, String message)
+	{
+		try{
+			
+			System.out.println("Step no "+stepno+++" has been "+message);
+		//	takeSnap(stepno);
+			
+		}catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return false;
+
+	}
+	
+	public static void ToolTip(WebDriver driver, String identifyBy, String locator)
+	{
+		String abc;
+		if(identifyBy.equalsIgnoreCase("xpath")){
+			abc= driver.findElement(By.xpath(locator)).getAttribute("title");
+		System.out.println("Tooltip text:"+abc);
+		}
+		else if(identifyBy.equalsIgnoreCase("id")){
+				abc= driver.findElement(By.id(locator)).getAttribute("title");
+		System.out.println("Tooltip text:"+abc);
+	    }
+		else if(identifyBy.equalsIgnoreCase("name")){
+				abc= driver.findElement(By.name(locator)).getAttribute("title");
+		System.out.println("Tooltip text:"+abc);
+	}
+}
+	public static void clickLink(WebDriver driver, String identifyBy, String locator){
+		
+		if (identifyBy.equalsIgnoreCase("xpath")){
+			driver.findElement(By.xpath(locator)).click();
+			
+		}else if (identifyBy.equalsIgnoreCase("id")){
+			driver.findElement(By.id(locator)).click();
+		}else if (identifyBy.equalsIgnoreCase("name")){
+			driver.findElement(By.name(locator)).click();
+		}else if (identifyBy.equalsIgnoreCase("linkText")){
+			driver.findElement(By.linkText(locator)).click();
+		}else if (identifyBy.equalsIgnoreCase("partialLinkText")){
+			driver.findElement(By.partialLinkText(locator)).click();
+		}else if (identifyBy.equalsIgnoreCase("cssSelector")){
+				driver.findElement(By.cssSelector(locator)).click();
+		}
+		
+	}
+	
+public static void clearField(WebDriver driver, String identifyBy, String locator){
+		
+		if (identifyBy.equalsIgnoreCase("xpath")){
+			driver.findElement(By.xpath(locator)).clear();
+			
+		}else if (identifyBy.equalsIgnoreCase("id")){
+			driver.findElement(By.id(locator)).clear();
+		}else if (identifyBy.equalsIgnoreCase("name")){
+			driver.findElement(By.name(locator)).clear();
+		}else if (identifyBy.equalsIgnoreCase("linkText")){
+			driver.findElement(By.linkText(locator)).clear();
+		}else if (identifyBy.equalsIgnoreCase("partialLinkText")){
+			driver.findElement(By.partialLinkText(locator)).clear();
+		}else if (identifyBy.equalsIgnoreCase("cssSelector")){
+				driver.findElement(By.cssSelector(locator)).clear();
+		}
+		
+	}
+	
+	public static void mouseClickByLocator( String cssLocator ) {    
+		  String locator = cssLocator;    
+		  WebElement el = driver.findElement( By.cssSelector( locator ) );    
+		  Actions builder = new Actions(driver);    
+		  builder.moveToElement( el ).click( el );    
+		  builder.perform();    
+		}
+
+	public static void typeinEditbox(WebDriver driver, String identifyBy, String locator, String valuetoType){
+		if (identifyBy.equalsIgnoreCase("xpath")){
+			driver.findElement(By.xpath(locator)).clear();
+			driver.findElement(By.xpath(locator)).sendKeys(valuetoType);
+		}else if (identifyBy.equalsIgnoreCase("id")){
+			driver.findElement(By.id(locator)).clear();
+			driver.findElement(By.id(locator)).sendKeys(valuetoType);
+		}else if (identifyBy.equalsIgnoreCase("name")){
+			driver.findElement(By.name(locator)).clear();
+			driver.findElement(By.name(locator)).sendKeys(valuetoType);
+		}
+
+	}
+	public static void selectDropdown(WebDriver driver, String identifyBy, String locator, String Text){
+	
+		if (identifyBy.equalsIgnoreCase("xpath")){
+			Select select = new Select(driver.findElement(By.xpath(locator)));
+	        List<WebElement> list = select.getOptions();
+	        for (WebElement option : list) {
+	            String fullText = option.getText();
+	            if (fullText.contains(Text)) {
+	                select.selectByVisibleText(fullText);
+	            }
+	            }
+		}else if (identifyBy.equalsIgnoreCase("id")){
+			Select select = new Select(driver.findElement(By.id(locator)));
+	        List<WebElement> list = select.getOptions();
+	        for (WebElement option : list) {
+	            String fullText = option.getText();
+	            if (fullText.contains(Text)) {
+	                select.selectByVisibleText(fullText);
+	            }
+	            }
+		}else if (identifyBy.equalsIgnoreCase("name")){
+		Select select = new Select(driver.findElement(By.name(locator)));
+        List<WebElement> list = select.getOptions();
+        for (WebElement option : list) {
+            String fullText = option.getText();
+            if (fullText.contains(Text)) {
+                select.selectByVisibleText(fullText);
+            }
+            }
+        }
+	}
+	public static void selectRadiobutton(WebDriver driver, String identifyBy, String locator){
+		if (identifyBy.equalsIgnoreCase("xpath")){
+			driver.findElement(By.xpath(locator)).click();
+		}else if (identifyBy.equalsIgnoreCase("id")){
+			driver.findElement(By.id(locator)).click();
+		}else if (identifyBy.equalsIgnoreCase("name")){
+			driver.findElement(By.name(locator)).click();
+		}
+
+	}
+	public boolean isElementPresent(By by) {
+	    try {
+	      driver.findElement(by);
+	      return true;
+	    } catch (NoSuchElementException e) {
+	      return false;
+	    }
+	  }
+}
+
+
+ide.java
 package poiPck;
 
 import java.io.File;
